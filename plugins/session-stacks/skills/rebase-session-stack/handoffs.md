@@ -26,7 +26,10 @@ coordination=owner-light request=<json-path> token=<lease-id>
 executor=<id> actions=<exact approved actions> completion=<policy>
 expectedPreparedHead=<full-oid> ownerChecklist=<accessible owner-checklist.md>
 helper=<accessible owner-light.py> leaseRecord=<verified common-directory path>
-Finish requested feedback and owned processes; verify clean detached readiness.
+Inspect the durable lease and honor any existing freeze before starting work.
+Complete any assigned in-place layer adjustment and requested feedback on your
+owned branch; finish owned processes and verify clean detached readiness.
+Do not create a layer; affected upper layers are replayed by the coordinator.
 Review the request and acquire your scope with owner-light.py. Report prepared SHA,
 token, generation and receipt only (plus real feedback/correction blockers).
 Remain frozen. Before any future mutation/queued request/automation/restart, inspect
@@ -55,13 +58,19 @@ Owner-driven mode retains the following phase exchanges.
 ## A. Prepare
 
 ```text
-expectedStartingHead=<sha> feedback=<requested/not requested>
+expectedStartingHead=<sha> adjustment=<exact owned change or none>
+feedback=<requested/not requested>
+Check applicable owner-light lease state and honor any existing freeze before work.
+If assigned an adjustment: edit this layer on its existing branch, preserving user
+decisions; validate and commit it. Do not create a new layer or change siblings.
+The coordinator will replay affected upper layers bottom-to-top.
 If feedback requested: refresh every page of inline threads, reviews, human general
 comments, and relevant local feedback. Record implemented/already addressed/not
 applicable/blocked with evidence. Follow repository skills; validate and review
 owned edits, commit incrementally with required credit; no empty commits.
 Build owner=<id>; coordinate costly validation rather than duplicate it.
-Otherwise preserve existing commits; do readiness checks only.
+If neither adjustment nor feedback is assigned, preserve existing commits and do
+readiness checks only.
 Finish owned processes, verify full cleanliness and Git/tool state, detach Git HEAD
 with git switch --detach HEAD, and remain frozen. This is not app detachment.
 Return PREPARED_DETACHED evidence and pending reply IDs/text; no push, independent

@@ -1,10 +1,11 @@
 ---
 name: rebase-session-stack
 description: >
-  Coordinate an existing session-owned PR stack: fetch/recheckout published tips,
-  replay affected descendants, or rebase onto trunk, with optional feedback and
-  authorized publication. Do not use for creating, splitting, reordering, or
-  merging stacks, or ordinary single-branch rebases.
+  Coordinate an existing session-owned PR stack, including requests to adjust,
+  simplify, or fix an existing layer even without an explicit rebase request:
+  route edits to its owner, replay affected descendants, sync checkouts, or rebase
+  onto trunk. Publication requires authorization. Do not use for creating,
+  splitting, reordering, or merging stacks, or ordinary single-branch rebases.
 ---
 
 # Rebase a session-owned PR stack
@@ -17,6 +18,28 @@ Never commandeer uncommitted work or access a forbidden main checkout.
 For an explicitly requested **new session stack**, use `create-session-stack`
 first. Do not create replacement layer sessions as part of ordinary rebasing,
 PR-stack work, or owner-light maintenance.
+
+## Adjust an existing layer
+
+Treat a requested change to an existing layer, including a simplification, as
+an in-place revision, not a new layer. Resolve the affected layer and its owner
+from live stack membership, PR, branch, code and available user decisions. If
+ownership or intended scope remains ambiguous, stop and clarify rather than
+guessing or creating a layer. An explicitly requested new independent layer is
+distinct; do not use this workflow to create it.
+
+Route the adjustment to the existing owner and its existing branch, preserving
+the session, branch, PR, stack identity and explicit user decisions. If the
+coordinator is that owner, perform the owned work locally without self-messaging.
+Respect active leases and safe handoffs; do not edit another owner's checkout
+or commandeer its work. Freeze historical parent boundaries before importing
+the change, and have the owner validate and commit its scoped work. Then use
+`descendant-replay` for affected upper layers in bottom-to-top order, without
+refreshing trunk unless separately requested or required by a demonstrated
+blocker. Coordinate any necessary corrections with their respective owners.
+If there are no affected descendants, finish the owned revision without an
+unnecessary replay. A request to adjust a layer is not permission to push,
+publish, post replies, or resolve review threads.
 
 ## Route before loading details
 
@@ -139,3 +162,16 @@ Return only changed results or blockers. Ignore duplicate notifications without 
 gate transition. A patch is not a commit, a rebase is not a push, and idle is not
 release. Restore the ledger and current instructions after compaction, not the
 entire transcript.
+
+## Adjustment acceptance scenarios
+
+These are workflow checks, not evidence of live app execution.
+
+| Scenario | Required outcome |
+| --- | --- |
+| Simplify a non-top layer without saying "rebase" | Existing owner revises its branch; replay affected upper layers bottom-to-top, preserving sessions, branches, PRs and stack identity; do not create a layer |
+| Adjust the top layer | Existing owner revises its branch; do not create a layer or replay unaffected layers |
+| Ownership or target layer is ambiguous | Resolve from live evidence or stop for clarification; do not guess or create a layer |
+| Existing owner is frozen or cannot safely hand off | Respect the lease and preserve work; coordinate release or report a blocker |
+| Adjustment requested without publication | Keep changes local and report unpushed; do not push or post replies |
+| Explicit request for a new independent layer | Treat as a separate creation operation, not an in-place adjustment |

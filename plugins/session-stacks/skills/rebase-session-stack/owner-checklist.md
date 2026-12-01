@@ -4,9 +4,12 @@ Read this page for owner-light preparation; the executor owns the full stack
 protocol. Use owner-driven coordination if the same-host/local-filesystem lease
 requirements or cooperative freeze cannot be honored.
 
-1. Finish only requested feedback and owned processes. Validate/review source
-   changes using repository guidance. Preserve unrelated work; never force a
-   dirty checkout clean. Verify readiness and detach Git HEAD, not the app session.
+1. Before work, inspect the durable lease and honor any active or pending freeze.
+   Complete only assigned adjustments to your layer on its existing branch and
+   requested feedback; do not create a layer. Coordinate affected upper-layer
+   replay with the executor. Finish owned processes and validate/review changes
+   using repository guidance. Preserve unrelated work; never force a dirty checkout
+   clean. Verify readiness and detach Git HEAD, not the app session.
 2. Read the exact scoped request: executor, owner/worktree/branch, prepared SHA,
    actions, completion policy, and fresh lease token. No implied push permission.
    Acquire it with `owner-light.py acquire --worktree <path> --request <json>
