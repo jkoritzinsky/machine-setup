@@ -13,13 +13,18 @@ copilot plugin install session-stacks@machine-setup
 | Skill | Purpose |
 | --- | --- |
 | [create-session-stack](skills/create-session-stack/SKILL.md) | Bootstrap a fresh coordinator or spin out an implementation session into separate owners for every selected layer, including the top. |
-| [rebase-session-stack](skills/rebase-session-stack/SKILL.md) | Coordinate checkout-sync, descendant-replay, or trunk-rebase for existing owners, with separately authorized feedback and publication. |
+| [rebase-session-stack](skills/rebase-session-stack/SKILL.md) | Route adjustments to existing layer owners and coordinate affected descendant replays, checkout-sync, or trunk-rebase, with separately authorized publication. |
 
 Only an explicit **session stack / separate layer sessions** request authorizes
 session creation. A PR-stack, rebase, review, or skill-authoring request alone does
 not. Setup preserves the original PRs, pins project/repository/runtime identity,
 and transfers indexed layer context; it acquires no standing lease and grants no
 rebase, push, or publication authority.
+
+For an adjustment to an existing layer, including a simplification, edit that
+layer in its existing owner session and replay affected upper layers bottom-to-top.
+Do not create a new layer to carry the adjustment. An explicitly requested new,
+independent layer is a separate operation.
 
 Owner-driven coordination is the fallback. Optional owner-light coordination
 requires cooperative same-host/runtime owners, accessible local durable records,

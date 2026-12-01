@@ -38,6 +38,8 @@ supported setup only when the user must choose.
 | --- | --- |
 | "Create a PR stack" only | Do not create sessions; use the appropriate Git-stack workflow |
 | "Please author a skill that creates session stacks" | Write the skill only; no live child allocation |
+| Simplification of an existing layer after setup | Route to its existing owner and branch, not a new layer; coordinate affected upper layers bottom-to-top |
+| Adjustment with ambiguous layer ownership | Resolve ownership from live evidence or stop for clarification; never allocate a speculative layer |
 | Fresh coordinator + explicit session stack | Allocate one same-project owner per selected layer and preserve existing PRs |
 | Implementation session + explicit spinout | Allocate every layer including top; complete indexed context transfer; source becomes coordinator-only |
 | Current implementation used as top owner | Reject as incomplete spinout |

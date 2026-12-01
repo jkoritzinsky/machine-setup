@@ -21,6 +21,11 @@ If intent or stack scope is unclear, ask one focused question before allocation.
 Never infer this permission from invoking `gh-stack` or `orchestrate` as a helper.
 An automatically surfaced current PR is not a supplied complete stack.
 
+An adjustment to an existing layer, including a simplification, is not a request
+to allocate a layer or session. Route it to `rebase-session-stack`: the existing
+owner edits its layer and affected upper layers are replayed bottom-to-top. A
+genuinely new, explicitly requested independent layer is a separate operation.
+
 ## Choose the entry mode
 
 | Mode | Starting point | Layer context |

@@ -57,6 +57,8 @@ Concrete pinned checkout instruction and authority; expected old refs
 Same-host owner-light owner checklist/helper/record paths and future freeze rule
 No initial lease; no implied edits, rebase, push, PR creation or public comments
 Future executor and relevant lower/upper interface dependencies
+Future adjustments to this layer go to this owner on this branch, not a new layer
+Coordinate affected upper-layer replay bottom-to-top; publication requires authority
 ```
 
 Keep quoted user requirements exact where meaning would otherwise be lost. Preserve
@@ -140,6 +142,9 @@ app/private-extension metadata rewrite,
 CI action, public reply, source deletion, or active lease acquisition during setup.
 Accept the cooperative owner-light rule: check the durable record before future
 mutation, queued work, automation, restart or compaction; do not infer release.
+For future requested adjustments to your layer, edit this owned branch in place,
+not a new layer; coordinate affected upper-layer replay with the coordinator.
+This setup grants no standing authority to edit, rebase, or publish.
 
 Return one setup receipt with session/project/repository IDs, worktree/common-dir/
 environment, actual branch/head, clean and no-operation evidence, packet/artifact
